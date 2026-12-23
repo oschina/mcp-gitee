@@ -244,7 +244,7 @@ go install gitee.com/oschina/mcp-gitee@latest
 | **update_pull**             | Pull Request | 更新拉取请求           |
 | **get_pull_detail**         | Pull Request | 获取拉取请求的详细信息      |
 | **get_diff_files**          | Pull Request | 获取拉取请求的差异文件      |
-| **manage_pull_review**     | Pull Request | 管理拉取请求审查（通过或取消） |
+| **manage_pull_review**     | Pull Request | 管理拉取请求审查（approve/cancel）及测试状态（test_pass/test_cancel） |
 | **create_comment**          | Comment      | 评论 Issue 或拉取请求    |
 | **list_comments**           | Comment      | 列出 Issue 或拉取请求的所有评论 |
 | **create_issue**            | Issue        | 创建 Issue         |

@@ -14,12 +14,12 @@ const (
 
 var ManagePullReviewTool = mcp.NewTool(
 	ManagePullReviewToolName,
-	mcp.WithDescription("Manage a pull request review (approve or cancel)"),
+	mcp.WithDescription("Manage a pull request review (approve or cancel) or test status (test_pass to mark tests passed, test_cancel to reset test status)"),
 	mcp.WithString(
 		"action",
-		mcp.Description("Action to perform: approve (submit approval) or cancel (reset review status)"),
+		mcp.Description("Action to perform: approve (submit approval), cancel (reset review status), test_pass (mark the pull request tests as passed), or test_cancel (reset test status)"),
 		mcp.Required(),
-		mcp.Enum("approve", "cancel"),
+		mcp.Enum("approve", "cancel", "test_pass", "test_cancel"),
 	),
 	mcp.WithString(
 		"owner",
@@ -38,12 +38,12 @@ var ManagePullReviewTool = mcp.NewTool(
 	),
 	mcp.WithBoolean(
 		"force",
-		mcp.Description("Whether to force approve (only for administrators, valid when action=approve)"),
+		mcp.Description("Whether to force approve or force tests to pass (only for administrators, valid when action=approve or action=test_pass)"),
 		mcp.DefaultBool(false),
 	),
 	mcp.WithBoolean(
 		"reset_all",
-		mcp.Description("Whether to reset all reviewers (only for administrators, valid when action=cancel)"),
+		mcp.Description("Whether to reset all reviewers or testers (only for administrators, valid when action=cancel or action=test_cancel)"),
 		mcp.DefaultBool(false),
 	),
 )
@@ -78,8 +78,14 @@ func ManagePullReviewHandleFunc(ctx context.Context, request mcp.CallToolRequest
 	case "cancel":
 		apiUrl = fmt.Sprintf("/repos/%s/%s/pulls/%d/assignees", owner, repo, number)
 		method = "PATCH"
+	case "test_pass":
+		apiUrl = fmt.Sprintf("/repos/%s/%s/pulls/%d/test", owner, repo, number)
+		method = "POST"
+	case "test_cancel":
+		apiUrl = fmt.Sprintf("/repos/%s/%s/pulls/%d/testers", owner, repo, number)
+		method = "PATCH"
 	default:
-		return mcp.NewToolResultError("invalid action: must be approve or cancel"), fmt.Errorf("invalid action: %s", action)
+		return mcp.NewToolResultError("invalid action: must be approve, cancel, test_pass or test_cancel"), fmt.Errorf("invalid action: %s", action)
 	}
 
 	giteeClient := utils.NewGiteeClient(method, apiUrl, utils.WithContext(ctx), utils.WithPayload(args))

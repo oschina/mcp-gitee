@@ -243,7 +243,7 @@ The server provides various tools for interacting with Gitee:
 | **update_pull**                     | Pull Request | Update a pull request |
 | **get_pull_detail**                 | Pull Request | Get details of a pull request |
 | **get_diff_files**                  | Pull Request | Get a pull request diff files |
-| **manage_pull_review**              | Pull Request | Manage a pull request review (approve or cancel) |
+| **manage_pull_review**              | Pull Request | Manage a pull request review (approve or cancel) or test status (test_pass or test_cancel) |
 | **create_comment**                  | Comment | Create a comment on an issue or pull request |
 | **list_comments**                   | Comment | List all comments for an issue or pull request |
 | **create_issue**                    | Issue | Create an issue |
